@@ -17,6 +17,13 @@ if (LINE.trim().length === 0) {
   throw new Error("entry must not be only white space");
 }
 
+// Exactly one sentence: a single terminal period, and no other
+// sentence-ending punctuation anywhere in the line.
+const terminators = LINE.match(/[.!?]/g) ?? [];
+if (terminators.length !== 1 || !LINE.endsWith(".")) {
+  throw new Error("entry must be exactly one sentence");
+}
+
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", LINE, "utf8");
 console.log(`wrote ${LINE.length} chars to /output/entry.txt`);
