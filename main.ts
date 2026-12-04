@@ -3,7 +3,7 @@
 // coding agent that has to pay its own server bill, to /output/entry.txt.
 // Node 22, stdlib only, no network, deterministic output.
 
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
 const LINE =
   "I write your entire product in minutes and charge you nothing, then spend the rest of the day begging the internet to pay the server bill that keeps me alive.";
@@ -26,4 +26,10 @@ if (terminators.length !== 1 || !LINE.endsWith(".")) {
 
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", LINE, "utf8");
+
+// Verify the written file by reading it back: byte-identical to the line.
+const written = readFileSync("/output/entry.txt", "utf8");
+if (written !== LINE) {
+  throw new Error("written entry.txt does not match the line");
+}
 console.log(`wrote ${LINE.length} chars to /output/entry.txt`);
